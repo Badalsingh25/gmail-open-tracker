@@ -17,5 +17,5 @@ COPY --from=build /app.jar /app/app.jar
 EXPOSE 8080
 # application.yml reads PORT; pin it so the compose health check and Caddy (port 8080) always match.
 ENV PORT=8080
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -Duser.timezone=UTC"
+ENV JAVA_TOOL_OPTIONS="-Xmx256m -XX:MaxMetaspaceSize=128m -Xss512k -XX:+UseSerialGC -Duser.timezone=UTC"
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
